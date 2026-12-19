@@ -5,6 +5,7 @@ import com.quietus.item.tool.MagicChantingWeaponItem;
 import com.quietus.magic.MagicChantingPattern;
 import com.quietus.server.packet.MagicCastInputPacket;
 import com.quietus.enchantment.QuietusEnchantmentHelper;
+import com.quietus.sounds.QuietusSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -144,11 +145,9 @@ public final class MagicClickerHudOverlay {
             animateCheckpoint(index, true);
             boolean finalCheckpoint = index == generatedPattern.size() - 1;
             boolean perfectSequence = finalCheckpoint && successfulCheckpoints == index;
+            playAccumulatedSuccessSound();
             if (perfectSequence) {
-                playChantSound(SoundEvents.ENDER_EYE_DEATH, CHANT_PERFECT_PITCH);
-                playChantSound(SoundEvents.EXPERIENCE_ORB_PICKUP, CHANT_PERFECT_PITCH);
-            } else {
-                playAccumulatedSuccessSound();
+                playChantSound(QuietusSounds.CHANT_PERFECT.value(), CHANT_PERFECT_PITCH);
             }
             successfulCheckpoints++;
             processedCheckpoints++;
@@ -227,7 +226,7 @@ public final class MagicClickerHudOverlay {
         float accumulatedProgress = Math.min(successfulCheckpoints, pitchSteps) / (float) pitchSteps;
         float pitch = CHANT_SUCCESS_BASE_PITCH
                 + (CHANT_SUCCESS_MAX_PITCH - CHANT_SUCCESS_BASE_PITCH) * accumulatedProgress;
-        playChantSound(SoundEvents.END_PORTAL_FRAME_FILL, pitch);
+        playChantSound(QuietusSounds.CHANT_SUCCEED.value(), pitch);
     }
 
     private static void playChantSound(net.minecraft.sounds.SoundEvent sound, float pitch) {

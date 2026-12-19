@@ -5,6 +5,18 @@
       "quietus:steve_uoh"
     ]
   },
+  "chant_succeed": {
+    "subtitle": "sounds.quietus.chant_succeed",
+    "sounds": [
+      "quietus:chant_succeed"
+    ]
+  },
+  "chant_perfect": {
+    "subtitle": "sounds.quietus.chant_perfect",
+    "sounds": [
+      "quietus:chant_perfect"
+    ]
+  },
   "player_fragment_hurt": {
     "subtitle": "sounds.quietus.player_fragment_hurt",
     "sounds": [

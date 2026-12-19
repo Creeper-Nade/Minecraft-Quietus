@@ -20,6 +20,8 @@
   "death.attack.quietus:magic_projectile_damage_bypass_invincible_frame.player": "%1$s was voodooed by %2$s",
 
   "sounds.quietus.steve_uoh": "Player UOH",
+  "sounds.quietus.chant_succeed": "Chant succeeds",
+  "sounds.quietus.chant_perfect": "Perfect chant",
 
   "sounds.quietus.player_fragment_hurt": "Fragment hurts",
   "sounds.quietus.player_fragment_ambience": "Echoes from the Past",
