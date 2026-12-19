@@ -44,6 +44,15 @@ public class QuietusSounds {
             "player_fragment_spawn",
             SoundEvent::createVariableRangeEvent
     );
+    public static final Holder<SoundEvent> CHANT_SUCCEED = SOUND_EVENTS.register(
+            "chant_succeed",
+            SoundEvent::createVariableRangeEvent
+    );
+    public static final Holder<SoundEvent> CHANT_PERFECT = SOUND_EVENTS.register(
+            "chant_perfect",
+            SoundEvent::createVariableRangeEvent
+    );
+
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);
     }
