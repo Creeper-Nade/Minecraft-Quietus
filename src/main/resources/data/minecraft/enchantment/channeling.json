@@ -93,13 +93,7 @@
               ]
             },
             {
-              "condition": "minecraft:entity_properties",
-              "entity": "this",
-              "predicate": {
-                "location": {
-                  "can_see_sky": true
-                }
-              }
+              "condition": "quietus:channeling_can_see_sky"
             },
             {
               "condition": "minecraft:entity_properties",

@@ -16,6 +16,9 @@ public final class QuietusLootConditions {
     public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<ImpalingWetStateCondition>> IMPALING_WET_STATE =
             LOOT_CONDITION_TYPES.register("impaling_wet_state", () -> ImpalingWetStateCondition.MAP_CODEC);
 
+    public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<ChannelingCanSeeSkyCondition>> CHANNELING_CAN_SEE_SKY =
+            LOOT_CONDITION_TYPES.register("channeling_can_see_sky", () -> ChannelingCanSeeSkyCondition.MAP_CODEC);
+
     private QuietusLootConditions() {
     }
 
