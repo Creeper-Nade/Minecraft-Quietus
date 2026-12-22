@@ -8,6 +8,7 @@ import com.quietus.core.QuietusRegistries;
 import com.quietus.core.DeathRevamp.GhostDeath;
 import com.quietus.effects.spelunker.Ore_Vision;
 import com.quietus.enchantment.QuietusEnchantmentComponent;
+import com.quietus.enchantment.QuietusLootConditions;
 import com.quietus.entity.QuietusEntityDataSerializers;
 import com.quietus.sounds.QuietusSounds;
 import com.quietus.util.QuietusAttachments;
@@ -127,6 +128,7 @@ public class Quietus
         QuietusItems.register(modEventBus);
         QuietusComponents.register(modEventBus);
         QuietusEnchantmentComponent.register(modEventBus);
+        QuietusLootConditions.register(modEventBus);
         QuietusBlocks.register(modEventBus);
         QuietusSounds.register(modEventBus);
         QuietusPotions.register(modEventBus);

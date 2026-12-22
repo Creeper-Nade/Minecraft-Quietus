@@ -30,6 +30,17 @@ public class QuietusEntityTypes {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MODID, "player_fragment"))
     ));
 
+    public static final Supplier<EntityType<ChannelingLightningBolt>> CHANNELING_LIGHTNING_BOLT = ENTITY_TYPES.register(
+            "channeling_lightning_bolt",
+            () -> EntityType.Builder.of(ChannelingLightningBolt::new, MobCategory.MISC)
+                    .noLootTable()
+                    .noSave()
+                    .sized(0.0F, 0.0F)
+                    .clientTrackingRange(16)
+                    .updateInterval(Integer.MAX_VALUE)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MODID, "channeling_lightning_bolt")))
+    );
+
 
     public static void register (IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);

@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EnchantmentTagsProvider;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -20,6 +21,9 @@ public class QuietusEnchantmentTagProvider extends EnchantmentTagsProvider {
         this.tag(QuietusTags.Enchantments.ATTUNEMENT_ACUPUNCTURE_EXCLUSIVE)
                 .add(QuietusEnchantments.ACUPUNCTURE)
                 .add(QuietusEnchantments.ATTUNEMENT);
+
+        this.tag(EnchantmentTags.RIPTIDE_EXCLUSIVE)
+                .remove(Enchantments.LOYALTY, Enchantments.CHANNELING);
 
         this.tag(EnchantmentTags.NON_TREASURE)
                 .add(QuietusEnchantments.IMPACT)

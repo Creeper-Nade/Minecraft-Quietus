@@ -46,6 +46,8 @@ public class QuietusTags {
         public static final TagKey<Item> AMETHYST_UPGRADE_BOOTS_BASES = createTag("amethyst_upgrade_boots_bases");
         // All projectile weapons (bows, crossbows, and Quietus ranged/magic projectile weapons)
         public static final TagKey<Item> PROJECTILE_WEAPONS = createTag("projectile_weapons");
+        // Items that accept Knockback without pulling in other #minecraft:enchantable/melee_weapon enchantments.
+        public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = createTag("enchantable/knockback");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(Identifier.fromNamespaceAndPath(MODID, name));

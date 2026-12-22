@@ -119,6 +119,14 @@ public class QuietusItemTagProvider extends ItemTagsProvider {
                 .add(QuietusItems.INSTABOW.get())
                 .add(QuietusItems.INFINIBOW.get());
 
+        this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
+                .add(net.minecraft.world.item.Items.TRIDENT);
+
+        /* Used in src\main\resources\data\minecraft\enchantment\knockback.json, modifying vanilla knockback supported items */
+        this.tag(QuietusTags.Items.KNOCKBACK_ENCHANTABLE)
+                .addTag(ItemTags.MELEE_WEAPON_ENCHANTABLE)
+                .add(net.minecraft.world.item.Items.TRIDENT);
+
         this.tag(ItemTags.SPEARS)
                 .add(QuietusItems.EXPOSED_COPPER_SPEAR.get())
                 .add(QuietusItems.WEATHERED_COPPER_SPEAR.get())

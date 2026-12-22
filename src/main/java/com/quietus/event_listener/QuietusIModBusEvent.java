@@ -11,6 +11,7 @@ import com.quietus.client.particle.DustImplosionParticle;
 import com.quietus.client.particle.QuietusParticles;
 import com.quietus.data.ItemModelProperties.GrapplingHookCast;
 import com.quietus.entity.monster.PlayerFragment;
+import net.minecraft.client.renderer.entity.LightningBoltRenderer;
 import com.quietus.client.packet.DoDecayPacket;
 import com.quietus.client.packet.GhostStatePacket;
 import com.quietus.client.packet.GrapplingActiveHookPacket;
@@ -41,6 +42,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.AttackRange;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
@@ -209,6 +211,7 @@ public class QuietusIModBusEvent {
         event.registerEntityRenderer(QuietusEntityTypes.BOWSLINGER.get(), BowslingerRenderer::new);
         event.registerEntityRenderer(QuietusEntityTypes.PARABOLER.get(), ParabolerRenderer::new);
         event.registerEntityRenderer(QuietusEntityTypes.PLAYER_FRAGMENT.get(), PlayerFragmentRenderer::new);
+        event.registerEntityRenderer(QuietusEntityTypes.CHANNELING_LIGHTNING_BOLT.get(), LightningBoltRenderer::new);
     }
 
     @SubscribeEvent 
@@ -219,6 +222,8 @@ public class QuietusIModBusEvent {
         event.modify(Items.POTION, (builder, context, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
         event.modify(Items.SPLASH_POTION, (builder, context, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
         event.modify(Items.LINGERING_POTION, (builder, context, item) -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+        event.modify(Items.TRIDENT, (builder, context, item) ->
+                builder.set(DataComponents.ATTACK_RANGE, new AttackRange(0.0F, 3.875F, 0.0F, 5.875F, 0.0F, 1.0F)));
     }
     
 

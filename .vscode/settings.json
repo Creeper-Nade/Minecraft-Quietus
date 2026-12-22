@@ -31,5 +31,6 @@
     },
     "workbench.preferredDarkColorTheme": "Dark+",
     "workbench.preferredLightColorTheme": "Light Modern",
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.gradle.buildServer.enabled": false
 }

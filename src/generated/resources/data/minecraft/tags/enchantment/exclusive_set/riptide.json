@@ -1,0 +1,7 @@
+{
+  "remove": [
+    "minecraft:loyalty",
+    "minecraft:channeling"
+  ],
+  "values": []
+}
