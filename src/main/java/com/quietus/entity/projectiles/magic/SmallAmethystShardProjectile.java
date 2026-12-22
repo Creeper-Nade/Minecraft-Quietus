@@ -63,6 +63,11 @@ public class SmallAmethystShardProjectile extends QuietusProjectile {
         }
 
     }
+    
+    @Override
+    protected double getDefaultGravity() {
+        return (double)0.05F;
+    }
 
     @Override
     protected DamageSource getDamageSource(Entity owner)
