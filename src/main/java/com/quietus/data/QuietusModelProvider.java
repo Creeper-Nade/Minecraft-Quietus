@@ -1,7 +1,9 @@
 package com.quietus.data;
 
 import com.quietus.block.QuietusBlocks;
+import com.quietus.client.model.item.TridentHolderStoredItemModel;
 import com.quietus.data.ItemModelProperties.GrapplingHookCast;
+import com.quietus.data.ItemModelProperties.TridentHolderActive;
 import com.quietus.item.QuietusItems;
 import com.quietus.item.equipment.QuietusArmorMaterials;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import static com.quietus.Quietus.MODID;
@@ -78,6 +81,33 @@ public class QuietusModelProvider extends ModelProvider {
                 ItemModelUtils.when(ItemDisplayContext.GROUND, unbaked3d)
         );
         itemModels.itemModelOutput.accept(myItem,selectModel);
+
+        // Trident holder: renders empty texture when unbonded/thrown; overlays active holder on the stored trident
+        // in 2D contexts and renders only the stored trident in first-person/third-person (fallback) contexts.
+        var tridentHolderEmpty = ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(MODID, "item/combat/trident_holder"));
+        var tridentHolderActiveOverlay = ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(MODID, "item/combat/trident_holder_active"));
+        var tridentHolderStoredItem = new TridentHolderStoredItemModel.Unbaked();
+        var tridentHolderActive2d = ItemModelUtils.composite(
+                tridentHolderStoredItem,
+                tridentHolderActiveOverlay
+        );
+        var tridentHolderActive = ItemModelUtils.select(
+                new DisplayContext(),
+                tridentHolderStoredItem,
+                ItemModelUtils.when(
+                        List.of(
+                                ItemDisplayContext.GUI,
+                                ItemDisplayContext.GROUND,
+                                ItemDisplayContext.FIXED,
+                                ItemDisplayContext.ON_SHELF
+                        ),
+                        tridentHolderActive2d
+                )
+        );
+        itemModels.itemModelOutput.accept(
+                QuietusItems.TRIDENT_HOLDER.get(),
+                ItemModelUtils.conditional(new TridentHolderActive(), tridentHolderActive, tridentHolderEmpty)
+        );
 
 
         //copper tools

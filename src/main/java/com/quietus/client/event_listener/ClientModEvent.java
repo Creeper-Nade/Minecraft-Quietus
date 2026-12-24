@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.quietus.client.handler.ClientSkillTreePayloadHandler;
 import com.quietus.client.model.item.ChannelingFlashEffect;
 import com.quietus.client.model.item.ChannelingTridentItemModel;
+import com.quietus.client.model.item.TridentHolderStoredItemModel;
 import com.quietus.client.model.projectile.misc.ChainHookRenderer;
 import com.quietus.entity.ChannelingTridentAccess;
 import com.quietus.client.screens.skill_tree.SkillTreeScreen;
@@ -89,6 +90,10 @@ public class ClientModEvent {
         event.register(
                 Identifier.fromNamespaceAndPath(MODID, "channeling_trident"),
                 ChannelingTridentItemModel.Unbaked.MAP_CODEC
+        );
+        event.register(
+                Identifier.fromNamespaceAndPath(MODID, "trident_holder_stored_item"),
+                TridentHolderStoredItemModel.Unbaked.MAP_CODEC
         );
     }
 

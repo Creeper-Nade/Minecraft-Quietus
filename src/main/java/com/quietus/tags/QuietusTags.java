@@ -48,6 +48,8 @@ public class QuietusTags {
         public static final TagKey<Item> PROJECTILE_WEAPONS = createTag("projectile_weapons");
         // Items that accept Knockback without pulling in other #minecraft:enchantable/melee_weapon enchantments.
         public static final TagKey<Item> KNOCKBACK_ENCHANTABLE = createTag("enchantable/knockback");
+        // Items accepted by the trident holder and intercepted on pickup.
+        public static final TagKey<Item> TRIDENTS = createTag("tridents");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(Identifier.fromNamespaceAndPath(MODID, name));
@@ -58,6 +60,7 @@ public class QuietusTags {
         public static final TagKey<EntityType<?>> MAGIC_PROJECTILE= createTag("magic_projectile");
         public static final TagKey<EntityType<?>> BOSS_MONSTER= createTag("boss_monster");
         public static final TagKey<EntityType<?>> IMMUNE_PROJECTILE_FROM_MOB= createTag("immune_projectile_from_mob");
+        public static final TagKey<EntityType<?>> TRIDENT_PROJECTILES = createTag("trident_projectiles");
 
         private static TagKey<EntityType<?>> createTag(String name) {
             return TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MODID, name));

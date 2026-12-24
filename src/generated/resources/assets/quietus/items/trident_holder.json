@@ -1,0 +1,39 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "quietus:item/combat/trident_holder"
+    },
+    "on_true": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:composite",
+            "models": [
+              {
+                "type": "quietus:trident_holder_stored_item"
+              },
+              {
+                "type": "minecraft:model",
+                "model": "quietus:item/combat/trident_holder_active"
+              }
+            ]
+          },
+          "when": [
+            "gui",
+            "ground",
+            "fixed",
+            "on_shelf"
+          ]
+        }
+      ],
+      "fallback": {
+        "type": "quietus:trident_holder_stored_item"
+      },
+      "property": "minecraft:display_context"
+    },
+    "property": "quietus:trident_holder_active"
+  }
+}

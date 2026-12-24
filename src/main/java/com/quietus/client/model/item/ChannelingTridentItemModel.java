@@ -81,7 +81,8 @@ public class ChannelingTridentItemModel implements ItemModel {
         ChannelingFlashEffect.Data data = null;
         if (ChannelingTridentAccess.hasChanneling(item)) {
             LivingEntity living = owner != null ? owner.asLivingEntity() : null;
-            int useTicks = living != null && living.isUsingItem() && living.getUseItem() == item
+            int useTicks = living != null && living.isUsingItem()
+                    && (living.getUseItem() == item || TridentHolderStoredItemModel.isDelegatingUse(living, item))
                     ? living.getTicksUsingItem()
                     : 0;
             float chargeProgress = Mth.clamp(useTicks / CHARGE_FULL_TICKS, 0.0F, 1.0F);

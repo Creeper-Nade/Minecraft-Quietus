@@ -3,6 +3,7 @@ package com.quietus.item;
 import java.util.function.Supplier;
 
 import com.quietus.item.component.CanDecay;
+import com.quietus.item.component.TridentHolderContents;
 import com.quietus.item.component.UsesMana;
 
 import net.minecraft.core.component.DataComponentType;
@@ -50,6 +51,12 @@ public class QuietusComponents {
     public static final Supplier<DataComponentType<Unit>> WAXED = REGISTRAR.registerComponentType(
             "waxed",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC)
+    );
+
+    /** Bonded trident state for {@code quietus:trident_holder}. */
+    public static final Supplier<DataComponentType<TridentHolderContents>> TRIDENT_HOLDER_CONTENTS = REGISTRAR.registerComponentType(
+            "trident_holder_contents",
+            builder -> builder.persistent(TridentHolderContents.CODEC).networkSynchronized(TridentHolderContents.STREAM_CODEC)
     );
 
 

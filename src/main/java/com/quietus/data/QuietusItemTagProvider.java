@@ -164,5 +164,8 @@ public class QuietusItemTagProvider extends ItemTagsProvider {
 
         this.tag(ItemTags.ARROWS)
                 .add(QuietusItems.STALAGMITE_ARROW.get());
+
+        this.tag(QuietusTags.Items.TRIDENTS)
+                .add(net.minecraft.world.item.Items.TRIDENT);
     }
 }

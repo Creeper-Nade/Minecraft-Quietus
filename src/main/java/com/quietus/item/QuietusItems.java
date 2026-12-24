@@ -49,7 +49,7 @@ public class QuietusItems {
     // Create a Deferred Register to hold Items which will all be registered under the "quietus" namespace
     public static final DeferredRegister.Items REGISTRAR = DeferredRegister.createItems(MODID);
     
-    //#region MISCELLANEOUS
+    //#region Materials
     public static final DeferredItem<Item> AMETHYST_RESONATOR = REGISTRAR.registerItem("amethyst_resonator", Item::new);
     public static final DeferredItem<AmethystUpgradeSmithingTemplateItem> AMETHYST_UPGRADE_SMITHING_TEMPLATE =
             REGISTRAR.registerItem(
@@ -318,6 +318,12 @@ public class QuietusItems {
                     .ammoProjectile(4.0f, 0.2d, (damage) -> (float)(damage*1.5d), 0.4f, 0.625f, 200, QuietusProjectiles.STALAGMITE_ARROW.get())
                     .useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, "stalagmite_arrow")))
         ));
+
+    //#endregion
+
+    //#region MISCELLANEOUS
+
+        public static final DeferredItem<Item> TRIDENT_HOLDER = REGISTRAR.registerItem("trident_holder", TridentHolderItem::new, () -> new Item.Properties().stacksTo(1));
 
     //#endregion
 

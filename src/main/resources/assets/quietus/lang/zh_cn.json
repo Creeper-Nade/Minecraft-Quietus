@@ -63,6 +63,8 @@
   "item.quietus.yoghurt_bucket": "酸奶桶",
   "item.quietus.cheese_bucket": "奶酪桶",
   "item.quietus.chain_grappling_hook": "锁链抓钩",
+  "item.quietus.trident_holder": "三叉戟挂架",
+  "tooltip.quietus.trident_holder.holding": "持有：%s",
   "key.quietus.grappling_hook": "使用抓钩",
   "key.category.quietus.quietus": "Quietus",
   "curios.identifier.grappling_hook": "抓钩",

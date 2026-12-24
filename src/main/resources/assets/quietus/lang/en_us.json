@@ -65,6 +65,8 @@
   "item.quietus.yoghurt_bucket": "Yoghurt Bucket",
   "item.quietus.cheese_bucket": "Cheese Bucket",
   "item.quietus.chain_grappling_hook": "Chain Grappling Hook",
+  "item.quietus.trident_holder": "Trident Holder",
+  "tooltip.quietus.trident_holder.holding": "Holding: %s",
   "key.quietus.grappling_hook": "Use Grappling Hook",
   "key.category.quietus.quietus": "Quietus",
   "curios.identifier.grappling_hook": "Grappling Hook",

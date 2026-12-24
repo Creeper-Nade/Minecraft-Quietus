@@ -10,6 +10,7 @@ import com.quietus.client.particle.DustExplosionParticle;
 import com.quietus.client.particle.DustImplosionParticle;
 import com.quietus.client.particle.QuietusParticles;
 import com.quietus.data.ItemModelProperties.GrapplingHookCast;
+import com.quietus.data.ItemModelProperties.TridentHolderActive;
 import com.quietus.entity.monster.PlayerFragment;
 import net.minecraft.client.renderer.entity.LightningBoltRenderer;
 import com.quietus.client.packet.DoDecayPacket;
@@ -28,6 +29,8 @@ import com.quietus.client.packet.WeatherItemContainerPacket;
 import com.quietus.client.packet.DisturbancePacket;
 import com.quietus.item.QuietusTooltipAppenders;
 import com.quietus.item.QuietusComponents;
+import com.quietus.item.QuietusItems;
+import com.quietus.item.component.TridentHolderContents;
 
 import com.quietus.server.handler.SkillTreeGUIPayloadHandler;
 import com.quietus.server.handler.GrapplingHookPayloadHandler;
@@ -41,11 +44,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.AttackRange;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
+import net.neoforged.neoforge.client.ItemDecoratorHandler;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
@@ -184,6 +189,14 @@ public class QuietusIModBusEvent {
          * The rendering ALWAYS go after vanilla decorators, and the item sprite.
          * That means, whatever item decorators will render on top of the vailla
          * decorators and the item sprite. */
+        event.register(QuietusItems.TRIDENT_HOLDER.get(), (guiGraphics, font, stack, xOffset, yOffset) -> {
+            TridentHolderContents contents = stack.get(QuietusComponents.TRIDENT_HOLDER_CONTENTS.get());
+            if (contents != null && contents.hasPresentTrident()) {
+                ItemStack trident = contents.createTridentStack();
+                ItemDecoratorHandler.of(trident).render(guiGraphics, font, trident, xOffset, yOffset);
+            }
+            return false;
+        });
     }
 
 
@@ -241,6 +254,10 @@ public class QuietusIModBusEvent {
                 Identifier.fromNamespaceAndPath(MODID, "grappling_hook_cast"),
                 // The map codec
                 GrapplingHookCast.MAP_CODEC
+        );
+        event.register(
+                Identifier.fromNamespaceAndPath(MODID, "trident_holder_active"),
+                TridentHolderActive.MAP_CODEC
         );
     }
 }

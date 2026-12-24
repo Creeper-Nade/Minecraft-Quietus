@@ -9,7 +9,9 @@ import com.quietus.effects.QuietusMobEffects;
 import com.quietus.effects.spelunker.Ore_Vision;
 import com.quietus.item.QuietusComponents;
 import com.quietus.item.QuietusItems;
+import com.quietus.item.TridentHolderItem;
 import com.quietus.item.component.CanDecay;
+import com.quietus.item.component.TridentHolderContents;
 import com.quietus.item.equipment.RetaliatesOnDamaged;
 import com.quietus.item.tool.AmmoProjectileWeaponItem;
 import com.quietus.item.tool.GrapplingHookItem;
@@ -28,14 +30,19 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.gamerules.GameRule;
@@ -51,11 +58,14 @@ import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 
 import static com.quietus.Quietus.MODID;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -250,15 +260,66 @@ public class QuietusCommonEvents {
     }
 
     @SubscribeEvent
+    public static void onItemEntityPickupPre(ItemEntityPickupEvent.Pre event) {
+        if (event.canPickup().isFalse()) {
+            return;
+        }
+        ItemEntity itemEntity = event.getItemEntity();
+        Player player = event.getPlayer();
+        if (event.canPickup().isDefault()) {
+            if (itemEntity.hasPickUpDelay()) {
+                return;
+            }
+            UUID target = itemEntity.getTarget();
+            if (target != null && !target.equals(player.getUUID())) {
+                return;
+            }
+        }
+        ItemStack stack = itemEntity.getItem();
+        if (!TridentHolderItem.isValidTrident(stack)) {
+            return;
+        }
+        Item item = stack.getItem();
+        if (TridentHolderItem.tryInsertPickedUpTrident(player, stack)) {
+            stack.shrink(1);
+            player.take(itemEntity, 1);
+            if (stack.isEmpty()) {
+                itemEntity.discard();
+            }
+            player.awardStat(Stats.ITEM_PICKED_UP.get(item), 1);
+            player.onItemPickup(itemEntity);
+            event.setCanPickup(TriState.FALSE);
+        }
+    }
+
+    @SubscribeEvent
     public static void onItemToolTip(ItemTooltipEvent event) {
         ItemStack itemstack = event.getItemStack();
+
+        if (itemstack.getItem() instanceof TridentHolderItem) {
+            TridentHolderContents contents = itemstack.get(QuietusComponents.TRIDENT_HOLDER_CONTENTS.get());
+            if (contents != null && contents.hasPresentTrident()) {
+                ItemStack trident = contents.createTridentStack();
+                List<Component> tridentLines = trident.getTooltipLines(
+                        event.getContext(), event.getEntity(), TooltipFlag.NORMAL);
+                List<Component> inserted = new ArrayList<>(tridentLines.size());
+                inserted.add(Component.translatable("tooltip.quietus.trident_holder.holding", trident.getDisplayName()));
+                for (int i = 1; i < tridentLines.size(); i++) {
+                    inserted.add(Component.literal("  ").append(tridentLines.get(i)).withStyle(ChatFormatting.GRAY));
+                }
+                int insertIndex = Math.min(1, event.getToolTip().size());
+                event.getToolTip().addAll(insertIndex, inserted);
+            }
+        }
 
         if (itemstack.has(QuietusComponents.WAXED.get())) {
             event.getToolTip().add(Component.translatable("tooltip.quietus.waxed")
                     .withStyle(ChatFormatting.GOLD));
         }
 
-        WeaponStatTooltips.updateMeleeStats(itemstack, event.getEntity(), event.getToolTip());
+        if (!(itemstack.getItem() instanceof TridentHolderItem)) {
+            WeaponStatTooltips.updateMeleeStats(itemstack, event.getEntity(), event.getToolTip());
+        }
         if (WeaponStatTooltips.isProjectileWeapon(itemstack)) {
             WeaponStatTooltips.insertProjectileStatsBeforeDurability(
                     itemstack, event.getEntity(), event.getFlags(), event.getToolTip());

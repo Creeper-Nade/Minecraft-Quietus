@@ -39,6 +39,7 @@
     "AbstractContainerScreenAccessor",
     "GuiGraphicsExtractorAccessor",
     "InventoryScreenMixin",
+    "IsUsingItemMixin",
     "SmithingScreenMixin",
     "ScreenAccessorMixin",
     "ThrownTridentRendererMixin"
