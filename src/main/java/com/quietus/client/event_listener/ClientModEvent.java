@@ -2,7 +2,10 @@ package com.quietus.client.event_listener;
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.quietus.client.handler.ClientSkillTreePayloadHandler;
+import com.quietus.client.model.item.ChannelingFlashEffect;
+import com.quietus.client.model.item.ChannelingTridentItemModel;
 import com.quietus.client.model.projectile.misc.ChainHookRenderer;
+import com.quietus.entity.ChannelingTridentAccess;
 import com.quietus.client.screens.skill_tree.SkillTreeScreen;
 import com.quietus.client.tooltip.ClientMagicWeaponControlsTooltip;
 import com.quietus.client.tooltip.ClientTooltipSpacer;
@@ -31,6 +34,9 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownTridentRenderer;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 
@@ -76,6 +82,29 @@ public class ClientModEvent {
         EntityRenderers.register(QuietusProjectiles.SMALL_AMETHYST_PROJECTILE.get(), AmethystProjectileSmallRenderer::new);
         EntityRenderers.register(QuietusProjectiles.CHAIN_GRAPPLING_HOOK_PROJECTILE.get(), ChainHookRenderer::new);
         EntityRenderers.register(QuietusProjectiles.STALAGMITE_ARROW.get(), StalagmiteArrowRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterItemModels(RegisterItemModelsEvent event) {
+        event.register(
+                Identifier.fromNamespaceAndPath(MODID, "channeling_trident"),
+                ChannelingTridentItemModel.Unbaked.MAP_CODEC
+        );
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
+        event.registerEntityModifier(ThrownTridentRenderer.class, (entity, state) -> {
+            if (entity instanceof ChannelingTridentAccess channeling && channeling.quietus$isChannelingInFlight()) {
+                Level level = entity.level();
+                boolean weatherActive = level.isRaining() || level.isThundering();
+                float animTime = (float) (level.getGameTime() & 0xFFFFFL) + state.partialTick + (entity.getId() * 0.73F);
+                state.setRenderData(
+                        ChannelingFlashEffect.RENDER_STATE_KEY,
+                        new ChannelingFlashEffect.Data(animTime, 1.0F, weatherActive)
+                );
+            }
+        });
     }
 
     @SubscribeEvent

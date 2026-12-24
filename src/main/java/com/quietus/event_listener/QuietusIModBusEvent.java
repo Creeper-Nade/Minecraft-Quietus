@@ -227,7 +227,7 @@ public class QuietusIModBusEvent {
     }
     
 
-    @SubscribeEvent
+    @SubscribeEvent 
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(QuietusParticles.DUST_EXPLOSION.get(), DustExplosionParticle.Provider::new);
         event.registerSpriteSet(QuietusParticles.DUST_IMPLOSION.get(), DustImplosionParticle.Provider::new);

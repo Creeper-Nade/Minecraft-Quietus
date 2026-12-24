@@ -40,7 +40,8 @@
     "GuiGraphicsExtractorAccessor",
     "InventoryScreenMixin",
     "SmithingScreenMixin",
-    "ScreenAccessorMixin"
+    "ScreenAccessorMixin",
+    "ThrownTridentRendererMixin"
   ],
   "server": [],
   "injectors": {
