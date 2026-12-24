@@ -110,8 +110,9 @@ public class TridentHolderItem extends Item {
     }
 
     /**
-     * Captures the holder's current {@code attribute_modifiers}, {@code enchantments}, and
-     * {@code attack_range} components into {@code holder_components}, then overrides them with {@code trident}'s.
+     * Captures the holder's current {@code attribute_modifiers}, {@code enchantments},
+     * {@code attack_range}, and {@code use_cooldown} components into {@code holder_components},
+     * then overrides them with {@code trident}'s.
      */
     private static void installTrident(ItemStack holder, ItemStack trident) {
         ItemStack single = trident.copyWithCount(1);
@@ -122,6 +123,11 @@ public class TridentHolderItem extends Item {
             holder.set(DataComponents.ATTACK_RANGE, single.get(DataComponents.ATTACK_RANGE));
         } else {
             holder.remove(DataComponents.ATTACK_RANGE);
+        }
+        if (single.has(DataComponents.USE_COOLDOWN)) {
+            holder.set(DataComponents.USE_COOLDOWN, single.get(DataComponents.USE_COOLDOWN));
+        } else {
+            holder.remove(DataComponents.USE_COOLDOWN);
         }
         holder.set(
                 QuietusComponents.TRIDENT_HOLDER_CONTENTS.get(),
@@ -135,7 +141,8 @@ public class TridentHolderItem extends Item {
             DataComponentType<?> type = entry.getKey();
             if (type == DataComponents.ATTRIBUTE_MODIFIERS
                     || type == DataComponents.ENCHANTMENTS
-                    || type == DataComponents.ATTACK_RANGE) {
+                    || type == DataComponents.ATTACK_RANGE
+                    || type == DataComponents.USE_COOLDOWN) {
                 copyPatchEntry(builder, type, entry.getValue());
             }
         }
@@ -159,6 +166,7 @@ public class TridentHolderItem extends Item {
         restoreComponent(holder, savedPatch, DataComponents.ATTRIBUTE_MODIFIERS);
         restoreComponent(holder, savedPatch, DataComponents.ENCHANTMENTS);
         restoreComponent(holder, savedPatch, DataComponents.ATTACK_RANGE);
+        restoreComponent(holder, savedPatch, DataComponents.USE_COOLDOWN);
     }
 
     private static <T> void restoreComponent(

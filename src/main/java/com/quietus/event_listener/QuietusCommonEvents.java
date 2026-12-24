@@ -48,6 +48,7 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -65,6 +66,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
+import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEnchantItemEvent;
@@ -256,6 +259,28 @@ public class QuietusCommonEvents {
         player.sendSystemMessage(conflictedGamerules);
         if (Objects.nonNull(Quietus.playerData)) {
             Quietus.playerData.loadPlayer(player);
+        }
+    }
+
+    public static void inheritEntityMotion(ItemEntity itemEntity, Entity source) {
+        Vec3 sourceMovement = source.getKnownMovement();
+        itemEntity.setDeltaMovement(itemEntity.getDeltaMovement().add(
+                sourceMovement.x,
+                source.onGround() ? 0.0 : sourceMovement.y,
+                sourceMovement.z
+        ));
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onItemToss(ItemTossEvent event) {
+        inheritEntityMotion(event.getEntity(), event.getPlayer());
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDrops(LivingDropsEvent event) {
+        LivingEntity entity = event.getEntity();
+        for (ItemEntity drop : event.getDrops()) {
+            inheritEntityMotion(drop, entity);
         }
     }
 

@@ -7,6 +7,7 @@ import com.quietus.client.particle.particle_options.DustExplosionParticleOptions
 import com.quietus.client.particle.particle_options.DustImplosionParticleOptions;
 import com.quietus.entity.QuietusEntityDataSerializers;
 import com.quietus.entity.ai.goal.NoWallCheckAttackableGoal;
+import com.quietus.event_listener.QuietusCommonEvents;
 import com.quietus.sounds.QuietusSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -40,6 +41,7 @@ import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -407,7 +409,11 @@ public class PlayerFragment extends PathfinderMob implements GeoEntity {
                             player.sendSystemMessage(full_inventory_warning);
                         }
                         has_warned_full_inventory=true;
-                        this.spawnAtLocation((ServerLevel) this.level(),stack); // Drop if inventory is full
+                        ItemEntity dropped = this.spawnAtLocation((ServerLevel) this.level(), stack); // Drop if inventory is full
+                        if (dropped != null) {
+                            QuietusCommonEvents.inheritEntityMotion(dropped, this);
+                            dropped.needsSync = true;
+                        }
                     }
 
                 }
@@ -415,7 +421,11 @@ public class PlayerFragment extends PathfinderMob implements GeoEntity {
             } else {
                 // Drop all loot if killed by non-player
                 for (ItemStack stack : this.lootInventory.getItems()) {
-                    this.spawnAtLocation((ServerLevel) this.level(),stack);
+                    ItemEntity dropped = this.spawnAtLocation((ServerLevel) this.level(), stack);
+                    if (dropped != null) {
+                        QuietusCommonEvents.inheritEntityMotion(dropped, this);
+                        dropped.needsSync = true;
+                    }
                 }
                 this.lootInventory.clearContent();
             }

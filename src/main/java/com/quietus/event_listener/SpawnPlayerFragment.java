@@ -6,6 +6,7 @@ import com.quietus.util.QuietusGameRules;
 import com.mojang.logging.LogUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.neoforged.bus.api.EventPriority;
@@ -56,7 +57,11 @@ public class SpawnPlayerFragment {
                 LOGGER.error("Failed to spawn PlayerFragmentEntity at " + player.position());
                 // If ghost spawning fails, drop items normally
                 for (ItemStack stack : ghostLoot) {
-                    player.spawnAtLocation((ServerLevel) player.level(),stack);
+                    ItemEntity dropped = player.spawnAtLocation((ServerLevel) player.level(), stack);
+                    if (dropped != null) {
+                        QuietusCommonEvents.inheritEntityMotion(dropped, player);
+                        dropped.needsSync = true;
+                    }
                 }
             }
         }

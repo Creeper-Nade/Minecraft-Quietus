@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:string",
+    "L": "minecraft:leather",
+    "P": "minecraft:prismarine_shard"
+  },
+  "pattern": [
+    "S",
+    "L",
+    "P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "quietus:trident_holder"
+  }
+}
